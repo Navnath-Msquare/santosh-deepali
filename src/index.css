@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-maroon-dark: #24030b;
+    --color-maroon-deep: #3d0612;
+    --color-maroon: #5a0c1e;
+    --color-maroon-light: #7b132c;
+    --color-gold: #d4af37;
+    --color-gold-light: #f7e089;
+    --color-gold-dark: #aa8620;
+    --color-cream: #fbf7ee;
+    --color-pink-soft: #fde8ed;
+  }
+
+  body {
+    font-family: 'Noto Serif Devanagari', serif;
+    background-color: #24030b;
+    color: #fbf7ee;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-royal {
+    font-family: 'Rozha One', 'Cinzel', serif;
+  }
+
+  .font-yatra {
+    font-family: 'Yatra One', cursive;
+  }
+
+  .font-cinzel {
+    font-family: 'Cinzel Decorative', 'Cinzel', serif;
+  }
+
+  .font-script {
+    font-family: 'Great Vibes', cursive;
+  }
+
+  .font-devanagari {
+    font-family: 'Noto Serif Devanagari', serif;
+  }
+}
+
+/* Animations */
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 12px rgba(239, 68, 68, 0.75));
+  }
+  15% {
+    transform: scale(1.18);
+    filter: drop-shadow(0 0 24px rgba(239, 68, 68, 0.95));
+  }
+  30% {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 16px rgba(239, 68, 68, 0.8));
+  }
+  45% {
+    transform: scale(1.24);
+    filter: drop-shadow(0 0 32px rgba(244, 63, 94, 1));
+  }
+  65% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+@keyframes rotateSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.6s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 5s ease-in-out infinite;
+}
+
+.animate-rotate-slow {
+  animation: rotateSlow 24s linear infinite;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #fceb92 0%, #d4af37 40%, #fff7cc 50%, #aa8620 70%, #f6e27a 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldShimmer 6s linear infinite;
+}
+
+.gold-border {
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.15), inset 0 0 15px rgba(212, 175, 55, 0.05);
+}
+
+.gold-border-glow {
+  border: 2px solid #d4af37;
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.35), inset 0 0 15px rgba(212, 175, 55, 0.15);
+}
+
+.royal-card {
+  background: linear-gradient(145deg, rgba(61, 6, 18, 0.85) 0%, rgba(36, 3, 11, 0.95) 100%);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.royal-card:hover {
+  border-color: rgba(212, 175, 55, 0.7);
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5), 0 0 25px rgba(212, 175, 55, 0.25);
+}
+
+/* Custom scrollbar for gallery */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #24030b;
+}
+::-webkit-scrollbar-thumb {
+  background: #5a0c1e;
+  border-radius: 4px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d4af37;
+}
