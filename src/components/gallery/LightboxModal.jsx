@@ -1,6 +1,6 @@
-import { useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, Download } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Download, Play, Pause } from 'lucide-react';
 
 export default function LightboxModal({
   isOpen,
@@ -15,6 +15,27 @@ export default function LightboxModal({
   const touchStartX = useRef(0);
   const touchEndX = useRef(0);
 
+  // 3-second automatic slideshow state (enabled by default when modal opens)
+  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+
+  // Reset auto-play to true whenever modal is opened
+  useEffect(() => {
+    if (isOpen) {
+      setIsAutoPlaying(true);
+    }
+  }, [isOpen]);
+
+  // 3-second automatic slideshow timer
+  useEffect(() => {
+    if (!isOpen || !isAutoPlaying || images.length <= 1) return;
+
+    const interval = setInterval(() => {
+      onNext();
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, [isOpen, isAutoPlaying, currentIndex, images.length, onNext]);
+
   // Keyboard navigation
   const handleKeyDown = useCallback(
     (e) => {
@@ -22,6 +43,10 @@ export default function LightboxModal({
       if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowRight') onNext();
       if (e.key === 'ArrowLeft') onPrev();
+      if (e.key === ' ') {
+        e.preventDefault();
+        setIsAutoPlaying((prev) => !prev);
+      }
     },
     [isOpen, onClose, onNext, onPrev]
   );
@@ -64,20 +89,58 @@ export default function LightboxModal({
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
       >
+        {/* 3-Second Slideshow Animated Progress Bar */}
+        {isAutoPlaying && (
+          <motion.div
+            key={currentIndex}
+            initial={{ width: '0%' }}
+            animate={{ width: '100%' }}
+            transition={{ duration: 3, ease: 'linear' }}
+            className="absolute top-0 left-0 h-1 bg-gradient-to-r from-[#d4af37] via-[#fde047] to-[#e11d48] z-30 pointer-events-none"
+          />
+        )}
+
         {/* Top Controls Bar */}
         <div className="flex items-center justify-between p-3 sm:p-6 z-20 bg-gradient-to-b from-black/90 to-transparent">
-          {/* Photo Counter and Title */}
-          <div className="text-left max-w-[70%]">
+          {/* Photo Counter, Title & Slideshow Status */}
+          <div className="text-left max-w-[60%] sm:max-w-[70%]">
             <h4 className="text-white font-devanagari font-bold text-xs sm:text-base truncate">
               {currentImage.title || 'शुभ सोहळा'}
             </h4>
-            <span className="text-[11px] sm:text-xs text-[#d4af37] font-mono font-semibold">
-              {currentIndex + 1} / {images.length}
-            </span>
+            <div className="flex items-center gap-2 mt-0.5">
+              <span className="text-[11px] sm:text-xs text-[#d4af37] font-mono font-semibold">
+                {currentIndex + 1} / {images.length}
+              </span>
+              <span className="text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full bg-black/60 border border-[#d4af37]/30 text-[#fceb92]/80 font-devanagari">
+                {isAutoPlaying ? '३ सेकंद ऑटो प्ले सुरू' : 'स्लाइडशो थांबवला'}
+              </span>
+            </div>
           </div>
 
           {/* Action Buttons */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3">
+            {/* Play / Pause 3-Second Slideshow Toggle Button */}
+            <button
+              onClick={() => setIsAutoPlaying((prev) => !prev)}
+              type="button"
+              className={`p-2 sm:p-2.5 rounded-full transition-colors cursor-pointer border ${
+                isAutoPlaying
+                  ? 'bg-[#d4af37] text-black border-[#fde047] hover:bg-[#fde047]'
+                  : 'bg-white/10 text-white border-white/20 hover:bg-white/20'
+              }`}
+              title={
+                isAutoPlaying
+                  ? 'स्लाइडशो थांबवा (Pause Slideshow)'
+                  : '३ सेकंद ऑटो स्लाइडशो सुरू करा (Play Slideshow)'
+              }
+            >
+              {isAutoPlaying ? (
+                <Pause className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
+              ) : (
+                <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-current ml-0.5" />
+              )}
+            </button>
+
             {/* Download Link */}
             <a
               href={currentImage.src}
@@ -103,7 +166,7 @@ export default function LightboxModal({
 
         {/* Main Center Image Display with Side Arrows */}
         <div className="relative flex-1 flex items-center justify-center p-2 sm:p-6 md:p-8 overflow-hidden">
-          {/* Previous Arrow Button */}
+          {/* Previous Arrow Button (Always Present) */}
           {images.length > 1 && (
             <button
               onClick={(e) => {
@@ -120,10 +183,10 @@ export default function LightboxModal({
           {/* Image with Slide Transition */}
           <motion.div
             key={currentImage.id || currentIndex}
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ duration: 0.2 }}
+            exit={{ opacity: 0, scale: 0.96 }}
+            transition={{ duration: 0.25 }}
             className="max-w-5xl max-h-[68dvh] sm:max-h-[76dvh] md:max-h-[80dvh] flex items-center justify-center relative rounded-xl sm:rounded-2xl overflow-hidden border border-[#d4af37]/40 shadow-[0_0_50px_rgba(0,0,0,0.9)]"
           >
             <img
@@ -133,7 +196,7 @@ export default function LightboxModal({
             />
           </motion.div>
 
-          {/* Next Arrow Button */}
+          {/* Next Arrow Button (Always Present) */}
           {images.length > 1 && (
             <button
               onClick={(e) => {
