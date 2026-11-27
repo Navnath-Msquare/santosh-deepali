@@ -10,7 +10,7 @@ import WeddingFooter from '@/components/layout/WeddingFooter';
 
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
-  const [currentView, setCurrentView] = useState('home'); // 'home' | 'haldi' | 'lagna'
+  const [currentView, setCurrentView] = useState('home'); // 'home' | 'haldi' | 'lagna' | 'santosh-deepali'
 
   // Scroll to top on view change
   useEffect(() => {
@@ -62,7 +62,7 @@ export default function App() {
                 </span>
               </button>
 
-              <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+              <div className="flex items-center gap-1 sm:gap-2 shrink-0">
                 <button
                   onClick={() => setCurrentView('home')}
                   className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-devanagari font-semibold transition-all cursor-pointer ${
@@ -94,6 +94,17 @@ export default function App() {
                   }`}
                 >
                   लग्न
+                </button>
+
+                <button
+                  onClick={() => setCurrentView('santosh-deepali')}
+                  className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-devanagari font-semibold transition-all cursor-pointer ${
+                    currentView === 'santosh-deepali'
+                      ? 'bg-gradient-to-r from-[#fef08a] via-[#d4af37] to-[#fde047] text-[#24030b] shadow-[0_0_15px_rgba(212,175,55,0.8)] font-bold'
+                      : 'text-[#fceb92] hover:bg-[#3d0612]'
+                  }`}
+                >
+                  संतोष-दीपाली
                 </button>
 
                 <button
@@ -147,6 +158,21 @@ export default function App() {
                 >
                   <GalleryPage
                     albumId="lagna"
+                    onBackToHome={() => setCurrentView('home')}
+                  />
+                </motion.div>
+              )}
+
+              {currentView === 'santosh-deepali' && (
+                <motion.div
+                  key="santosh-deepali-view"
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -15 }}
+                  transition={{ duration: 0.4 }}
+                >
+                  <GalleryPage
+                    albumId="santosh-deepali"
                     onBackToHome={() => setCurrentView('home')}
                   />
                 </motion.div>
